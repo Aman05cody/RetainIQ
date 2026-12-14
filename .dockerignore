@@ -1,0 +1,16 @@
+*
+!backend/
+backend/*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/retainiq/
+!backend/retainiq/**
+!analytics/
+!analytics/**
+!ml/
+!ml/**
+**/__pycache__/
+**/.pytest_cache/
+**/.env*
+analytics/**/tests/
+ml/tests/

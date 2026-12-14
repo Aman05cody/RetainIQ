@@ -1,0 +1,172 @@
+{
+  "single": {
+    "customer_id": "illustrative-input",
+    "prediction_id": null,
+    "import_id": null,
+    "churn_probability": 0.2455682458684215,
+    "predicted_class": 0,
+    "risk_category": "moderate",
+    "decision_threshold": 0.34020220995770256,
+    "model_version": "4fd18808f1e672d0",
+    "prediction_timestamp": "2026-12-13T07:07:06.974961Z",
+    "calibration": "raw",
+    "scope": "benchmark_churn_propensity",
+    "prediction_horizon_days": null,
+    "warnings": [
+      "Missing or unsupported fields imputed: phone_service, multiple_lines, online_security, online_backup, device_protection, tech_support, streaming_tv, streaming_movies"
+    ],
+    "explanation": null
+  },
+  "customer_360": {
+    "customer": {
+      "customer_ref": "50a6b92672db3965011ba962",
+      "import_id": "50c4a163-7584-4336-ac1e-51b5114f8af6",
+      "features": {
+        "tenure_months": 26,
+        "monthly_charges": 93.85,
+        "contract": "Month-to-month",
+        "phone_service": "Yes",
+        "multiple_lines": "Yes",
+        "internet_service": "Fiber optic",
+        "online_security": "No",
+        "online_backup": "Yes",
+        "device_protection": "Yes",
+        "tech_support": "No",
+        "streaming_tv": "No",
+        "streaming_movies": "Yes"
+      },
+      "observed_churn": true,
+      "total_charges": 2381.55,
+      "currency_code": null,
+      "propensity": 0.511933433934825,
+      "risk_category": "moderate",
+      "value_tier": "high",
+      "segment_id": "S02",
+      "exposure_proxy": 48.044952774783326,
+      "priority_rank": 1130
+    },
+    "demo": true,
+    "latest_prediction": null,
+    "model_version": "4fd18808f1e672d0",
+    "segmentation_version": "e598080f5b3b8fa7",
+    "recommendation": {
+      "action": "Verify status before retention outreach",
+      "reason": "The publisher labels this benchmark record as churned.",
+      "customer_attributes": {
+        "contract": "Month-to-month",
+        "tenure_months": 26,
+        "segment": "Higher-charge \u00b7 Fiber optic",
+        "value_tier": "high",
+        "propensity": 0.511933433934825
+      },
+      "explanation": {
+        "features": [],
+        "scale": null
+      },
+      "priority": "routine review",
+      "assumptions": "Account state, consent and plan options require verification.",
+      "limitations": "Snapshot evidence and SHAP describe model associations. No intervention effect is known.",
+      "human_review_required": true
+    },
+    "explanation": null,
+    "unavailable": [
+      "activity_history",
+      "support_tickets",
+      "currency",
+      "prediction_horizon"
+    ],
+    "warnings": []
+  },
+  "analytics": {
+    "metric_scope": "snapshot_benchmark_indicators",
+    "unit": "source_charge_units",
+    "currency_code": null,
+    "history": "unavailable_no_genuine_timestamps",
+    "import_id": "50c4a163-7584-4336-ac1e-51b5114f8af6",
+    "run_id": "ec729888-725d-4f52-887a-aee720780f9e",
+    "model_version": "4fd18808f1e672d0",
+    "segmentation_version": "e598080f5b3b8fa7",
+    "demo": true,
+    "metrics": {
+      "customers": 7043,
+      "label_count": 7043,
+      "observed_churned": 1869,
+      "observed_retained_proxy": 5174,
+      "observed_churn_proportion": 0.2653698707936959,
+      "charges_count": 7043,
+      "charges_total": 456116.6,
+      "charges_mean": 64.76169246059918,
+      "charges_median": 70.35,
+      "cumulative_charges_count": 7032,
+      "cumulative_charges_total": 16056168.7,
+      "exposure_proxy": 141203.03122650483,
+      "exposure_count": 7043,
+      "propensity_mean": 0.2670927619717523,
+      "risk_distribution": {
+        "low": 3444,
+        "moderate": 2238,
+        "high": 991,
+        "critical": 370
+      },
+      "value_distribution": {
+        "standard": 2465,
+        "high": 1760,
+        "low": 1759,
+        "premium": 1059
+      },
+      "priority_distribution": {},
+      "high_risk_count": 1361,
+      "high_value_count": 2819,
+      "currency_code": null,
+      "unit": "source_charge_units",
+      "exposure_scope": "benchmark_propensity_weighted_recorded_monthly_charges"
+    },
+    "groups": []
+  },
+  "what_if": {
+    "original": {
+      "customer_id": null,
+      "prediction_id": null,
+      "import_id": null,
+      "churn_probability": 0.5119334339348249,
+      "predicted_class": 1,
+      "risk_category": "moderate",
+      "decision_threshold": 0.34020220995770256,
+      "model_version": "4fd18808f1e672d0",
+      "prediction_timestamp": "2026-12-13T07:07:16.764411Z",
+      "calibration": "raw",
+      "scope": "benchmark_churn_propensity",
+      "prediction_horizon_days": null,
+      "warnings": [],
+      "explanation": null
+    },
+    "modified": {
+      "customer_id": null,
+      "prediction_id": null,
+      "import_id": null,
+      "churn_probability": 0.1302067847082519,
+      "predicted_class": 0,
+      "risk_category": "low",
+      "decision_threshold": 0.34020220995770256,
+      "model_version": "4fd18808f1e672d0",
+      "prediction_timestamp": "2026-12-13T07:07:16.764411Z",
+      "calibration": "raw",
+      "scope": "benchmark_churn_propensity",
+      "prediction_horizon_days": null,
+      "warnings": [],
+      "explanation": null
+    },
+    "probability_delta": -0.38172664922657307,
+    "original_exposure_proxy": 48.04495277478332,
+    "modified_exposure_proxy": 12.219906744869439,
+    "contribution_deltas": {},
+    "financial_scenario": null,
+    "applied_modifications": {
+      "contract": "Two year"
+    },
+    "warnings": [
+      "Listed charge was held fixed. The system does not estimate prices for edited bundles."
+    ],
+    "scope": "model_sensitivity_without_causal_validation"
+  }
+}

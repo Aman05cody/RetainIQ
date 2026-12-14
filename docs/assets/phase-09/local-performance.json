@@ -1,0 +1,124 @@
+{
+  "date_utc": "2026-12-14",
+  "environment": "Local Codex Cloud Linux benchmark, Chromium via headless Playwright",
+  "api": {
+    "health": {
+      "requests": 3,
+      "p50_ms": 3.3,
+      "p95_ms": 3.61,
+      "response_bytes": 68
+    },
+    "customers": {
+      "requests": 3,
+      "p50_ms": 66.54,
+      "p95_ms": 77.15,
+      "response_bytes": 15855
+    },
+    "single": {
+      "requests": 3,
+      "p50_ms": 46.18,
+      "p95_ms": 50.99,
+      "response_bytes": 577
+    },
+    "batch_8": {
+      "requests": 3,
+      "p50_ms": 58.34,
+      "p95_ms": 98.61,
+      "response_bytes": 4643
+    },
+    "shap": {
+      "requests": 3,
+      "p50_ms": 132.34,
+      "p95_ms": 224.81,
+      "response_bytes": 2429
+    },
+    "analytics": {
+      "requests": 3,
+      "p50_ms": 249.52,
+      "p95_ms": 468.68,
+      "response_bytes": 1111
+    },
+    "customer_360": {
+      "requests": 3,
+      "p50_ms": 30.27,
+      "p95_ms": 34.05,
+      "response_bytes": 1440
+    },
+    "map_400": {
+      "requests": 3,
+      "p50_ms": 415.58,
+      "p95_ms": 597.88,
+      "response_bytes": 127542
+    },
+    "what_if": {
+      "requests": 3,
+      "p50_ms": 80.9,
+      "p95_ms": 110.93,
+      "response_bytes": 1192
+    },
+    "customers_concurrent_4": {
+      "requests": 8,
+      "p50_ms": 107.76,
+      "p95_ms": 162.2,
+      "response_bytes": 15855
+    }
+  },
+  "home_static": {
+    "browser": "156.0.8078.79",
+    "samples": [
+      {
+        "viewport": [
+          1440,
+          950
+        ],
+        "lcp_ms": 1144,
+        "cls": 0,
+        "renderer": "static"
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "lcp_ms": 668,
+        "cls": 0,
+        "renderer": "static"
+      }
+    ]
+  },
+  "observed_process_rss_kib": {
+    "api": 420416,
+    "next": 167216
+  },
+  "frontend_build": {
+    "static_bytes": 2306818,
+    "server_bytes": 14318155
+  },
+  "limitations": [
+    "Local loopback samples, not field percentiles or a deployment SLO",
+    "Hardware integrated GPU, field INP and hosting cold starts unmeasured"
+  ],
+  "home_webgl_software": {
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 1440,
+      "height": 950
+    },
+    "tier": "software",
+    "renderer": "webgl",
+    "frame_intervals": 60,
+    "raf_p50_ms": 50,
+    "raf_p95_ms": 83.4,
+    "method": "Browser rAF interval, 60 intervals or 12 seconds, one local run"
+  },
+  "artifact_sizes_bytes": {
+    "model_4fd18808f1e672d0": {
+      "bundle": 9342,
+      "all_files": 1256261
+    },
+    "segmentation_e598080f5b3b8fa7": {
+      "bundle": 6329,
+      "all_files": 16717
+    }
+  }
+}

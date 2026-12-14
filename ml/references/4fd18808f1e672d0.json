@@ -1,0 +1,250 @@
+{
+  "fields": {
+    "contract": {
+      "categories": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "counts": [
+        2352,
+        862,
+        1011,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "device_protection": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        1836,
+        908,
+        1481,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "internet_service": {
+      "categories": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "counts": [
+        1470,
+        1847,
+        908,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "monthly_charges": {
+      "counts": [
+        410,
+        431,
+        426,
+        422,
+        422,
+        424,
+        418,
+        423,
+        425,
+        424,
+        0
+      ],
+      "edges": [
+        20.1,
+        25.1,
+        47.95,
+        58.75,
+        70.3,
+        79.12,
+        85.35,
+        94.3,
+        103.05
+      ],
+      "kind": "numeric",
+      "review_threshold": 0.25
+    },
+    "multiple_lines": {
+      "categories": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "counts": [
+        2035,
+        397,
+        1793,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "online_backup": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        1840,
+        908,
+        1477,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "online_security": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        2078,
+        908,
+        1239,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "phone_service": {
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "counts": [
+        397,
+        3828,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "propensity": {
+      "counts": [
+        423,
+        422,
+        423,
+        422,
+        422,
+        423,
+        422,
+        423,
+        422,
+        423,
+        0
+      ],
+      "edges": [
+        0.014282392327925327,
+        0.02948677481938891,
+        0.06456791135858621,
+        0.11634385733080431,
+        0.19686914247356385,
+        0.2682721217246863,
+        0.3945105763455461,
+        0.5050101775784475,
+        0.6780088407038888
+      ],
+      "kind": "numeric",
+      "review_threshold": 0.25
+    },
+    "streaming_movies": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        1675,
+        908,
+        1642,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "streaming_tv": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        1704,
+        908,
+        1613,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "tech_support": {
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "counts": [
+        2083,
+        908,
+        1234,
+        0,
+        0
+      ],
+      "kind": "categorical",
+      "review_threshold": 0.1
+    },
+    "tenure_months": {
+      "counts": [
+        381,
+        441,
+        405,
+        448,
+        407,
+        434,
+        408,
+        421,
+        415,
+        465,
+        0
+      ],
+      "edges": [
+        2.0,
+        6.0,
+        12.0,
+        20.0,
+        29.0,
+        40.0,
+        51.0,
+        61.0,
+        69.0
+      ],
+      "kind": "numeric",
+      "review_threshold": 0.25
+    }
+  },
+  "model_version": "4fd18808f1e672d0",
+  "reference": "frozen_benchmark_training_partition",
+  "source_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "split_sha256": "78aee86981ff00272805dc29d02dc6ecf15ad45e97ebd65b3b895dfd93b9a732"
+}

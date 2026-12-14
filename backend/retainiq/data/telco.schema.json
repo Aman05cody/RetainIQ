@@ -1,0 +1,30 @@
+{
+  "name": "ibm-telco-churn",
+  "version": "1",
+  "source_revision": "d5371f5d83a446ad5673cbcca3b814b926491f8a",
+  "source_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/d5371f5d83a446ad5673cbcca3b814b926491f8a/data/Telco-Customer-Churn.csv",
+  "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "columns": [
+    {"source":"customerID","name":"source_customer_key","type":"identifier"},
+    {"source":"gender","name":"gender","type":"category","values":["Female","Male"]},
+    {"source":"SeniorCitizen","name":"senior_citizen","type":"integer","maximum":1},
+    {"source":"Partner","name":"partner","type":"category","values":["No","Yes"]},
+    {"source":"Dependents","name":"dependents","type":"category","values":["No","Yes"]},
+    {"source":"tenure","name":"tenure_months","type":"integer","maximum":2147483647},
+    {"source":"PhoneService","name":"phone_service","type":"category","values":["No","Yes"]},
+    {"source":"MultipleLines","name":"multiple_lines","type":"category","values":["No","Yes","No phone service"]},
+    {"source":"InternetService","name":"internet_service","type":"category","values":["DSL","Fiber optic","No"]},
+    {"source":"OnlineSecurity","name":"online_security","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"OnlineBackup","name":"online_backup","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"DeviceProtection","name":"device_protection","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"TechSupport","name":"tech_support","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"StreamingTV","name":"streaming_tv","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"StreamingMovies","name":"streaming_movies","type":"category","values":["No","Yes","No internet service"]},
+    {"source":"Contract","name":"contract","type":"category","values":["Month-to-month","One year","Two year"]},
+    {"source":"PaperlessBilling","name":"paperless_billing","type":"category","values":["No","Yes"]},
+    {"source":"PaymentMethod","name":"payment_method","type":"category","values":["Bank transfer (automatic)","Credit card (automatic)","Electronic check","Mailed check"]},
+    {"source":"MonthlyCharges","name":"monthly_charges","type":"decimal"},
+    {"source":"TotalCharges","name":"total_charges","type":"decimal","nullable":"tenure_zero"},
+    {"source":"Churn","name":"observed_churn","type":"boolean","values":["No","Yes"]}
+  ]
+}

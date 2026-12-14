@@ -1,0 +1,13 @@
+{
+  "name": "RetainIQ",
+  "dataColors": ["#765ADA", "#276AA9", "#1D806B", "#BC583F", "#B45E99", "#586B8D"],
+  "background": "#F7F8FE",
+  "foreground": "#182138",
+  "tableAccent": "#513DAD",
+  "good": "#14755C",
+  "neutral": "#725990",
+  "bad": "#A93E34",
+  "maximum": "#513DAD",
+  "center": "#D9CCF5",
+  "minimum": "#F4F0FD"
+}

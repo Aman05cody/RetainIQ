@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: retainiq
+      POSTGRES_USER: retainiq_admin
+      POSTGRES_PASSWORD: ${RETAINIQ_POSTGRES_PASSWORD:?Set the local PostgreSQL administrator password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - retainiq-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retainiq_admin -d retainiq"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  retainiq-postgres:

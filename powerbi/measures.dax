@@ -1,0 +1,38 @@
+// Create each measure individually in Power BI Desktop.
+Total Customers = DISTINCTCOUNT(DimCustomer[customer_ref])
+
+Observed Churned Customers =
+    CALCULATE(COUNTROWS(FactPrediction), FILTER(FactPrediction, FactPrediction[observed_churn] == TRUE()))
+
+Observed Retained Customers =
+    CALCULATE(COUNTROWS(FactPrediction), FILTER(FactPrediction, FactPrediction[observed_churn] == FALSE()))
+
+Known Outcome Count = [Observed Churned Customers] + [Observed Retained Customers]
+
+Observed Churn Proportion = DIVIDE([Observed Churned Customers], [Known Outcome Count])
+
+Average Monthly Charges = AVERAGE(FactCustomerFinancial[monthly_charges])
+
+Recorded Monthly Charges = SUM(FactCustomerFinancial[monthly_charges])
+
+High-Risk Customers =
+    CALCULATE(DISTINCTCOUNT(FactPrediction[customer_ref]), KEEPFILTERS(DimCustomer[risk_category] IN {"high", "critical"}))
+
+High-Value Customers =
+    CALCULATE([Total Customers], KEEPFILTERS(DimCustomer[value_tier] IN {"high", "premium"}))
+
+Average Predicted Propensity = AVERAGE(FactPrediction[propensity])
+
+Financial Exposure Proxy = SUM(FactFinancialExposure[exposure_proxy])
+
+Segment Exposure Contribution =
+    DIVIDE([Financial Exposure Proxy],
+        CALCULATE([Financial Exposure Proxy], REMOVEFILTERS(DimSegment), REMOVEFILTERS(DimCustomer[segment_id])))
+
+Risk-Value Classification Count = COUNTROWS(FactFinancialExposure)
+
+Scenario Expenditure = IF(HASONEVALUE(FactRetentionScenario[scenario_row]), SELECTEDVALUE(FactRetentionScenario[spent]))
+
+Scenario Net Benefit = IF(HASONEVALUE(FactRetentionScenario[scenario_row]), SELECTEDVALUE(FactRetentionScenario[net_benefit]))
+
+Scenario ROI = DIVIDE([Scenario Net Benefit], [Scenario Expenditure])

@@ -1,0 +1,43 @@
+@origin = http://127.0.0.1:8002
+@organization = {{$processEnv RETAINIQ_ORGANIZATION_ID}}
+@token = {{$processEnv RETAINIQ_ACCESS_TOKEN}}
+
+### Readiness
+GET {{origin}}/api/v1/health/ready
+
+### Public benchmark cohort
+GET {{origin}}/api/v1/demo/analytics/overview
+
+### Real inference using illustrative inputs
+POST {{origin}}/api/v1/demo/predictions/single
+Content-Type: application/json
+
+{
+  "features": {
+    "customer_id": "illustrative-input",
+    "tenure_months": 24,
+    "monthly_charges": 62.4,
+    "contract": "Month-to-month",
+    "internet_service": "DSL"
+  },
+  "explain": true
+}
+
+### Verified workspace profile
+GET {{origin}}/api/v1/me
+Authorization: Bearer {{token}}
+X-Organization-ID: {{organization}}
+
+### Authorized customer query
+GET {{origin}}/api/v1/customers?limit=10&sort=risk&desc=true
+Authorization: Bearer {{token}}
+X-Organization-ID: {{organization}}
+
+### Review a report job without accessing a file share
+POST {{origin}}/api/v1/reports/generate
+Authorization: Bearer {{token}}
+X-Organization-ID: {{organization}}
+Idempotency-Key: example-analytics-report-1
+Content-Type: application/json
+
+{"kind":"analytics","format":"csv"}
