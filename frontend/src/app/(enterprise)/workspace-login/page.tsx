@@ -149,6 +149,9 @@ export default async function WorkspaceLogin({
           <Link className="work-button" href="/dashboard">
             Explore benchmark dashboard
           </Link>
+          <Link className="work-button" href="/">
+            Back to homepage
+          </Link>
         </div>
       </section>
     </main>

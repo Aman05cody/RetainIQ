@@ -317,3 +317,7 @@ Wrote 34 numbered lectures with prerequisites, concepts, mathematical or enginee
 ### Final release verification
 
 The owner authorized the final release to the existing GitHub, frontend and portfolio targets. The local PostgreSQL tests and 17 Playwright checks passed. Power BI reconciliation verified ten files. The release work reuses frozen churn and segmentation artifacts and records their manifest checksums in `docs/ML_DEPLOYMENT.md`. See `docs/FINAL_RELEASE_PROGRESS.md` for production gates and observed results.
+
+### Workspace home navigation
+
+The workspace wordmark opens the public homepage, and the desktop and mobile header now expose a dedicated Home icon. The sign-in screen has a labeled homepage link. The Reports screen explains the download requirement in demo mode. ESLint, TypeScript, and the production build passed. The targeted Playwright run passed desktop and mobile homepage navigation and the sign-in guard. It skipped the live benchmark monitoring test because this run had no benchmark backend.

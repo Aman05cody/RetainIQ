@@ -236,10 +236,15 @@
 .work-crumb {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 8px;
   color: var(--work-muted);
   white-space: nowrap;
   font-size: 12px;
+}
+.work-crumb > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .work-search {
   margin-left: auto;

@@ -455,7 +455,9 @@ export async function Reports({ context, kind }: { context: Workspace; kind?: st
       />
       <Panel title="Available reports">
         {context.demo ? (
-          <Empty>Exports are available in authorized private workspaces.</Empty>
+          <Empty>
+            This is the public benchmark. Report downloads require a signed-in private workspace.
+          </Empty>
         ) : (
           <Table
             headers={["Report", "Format", "Created", "Expires", "Download"]}

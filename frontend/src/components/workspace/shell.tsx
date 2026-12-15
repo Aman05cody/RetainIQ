@@ -13,6 +13,7 @@ import {
   Database,
   FileBarChart,
   Gauge,
+  House,
   Layers3,
   LogOut,
   Menu,
@@ -103,7 +104,7 @@ export function Shell({
         Skip to content
       </a>
       <aside className="work-sidebar">
-        <Link href={base} className="work-brand">
+        <Link href="/" className="work-brand" aria-label="RetainIQ home" title="RetainIQ home">
           <span>
             <Activity size={21} />
           </span>
@@ -187,6 +188,14 @@ export function Shell({
             <span>/</span>
             <strong>{current}</strong>
           </div>
+          <Link
+            href="/"
+            className="work-icon"
+            aria-label="Back to homepage"
+            title="Back to homepage"
+          >
+            <House size={17} aria-hidden="true" />
+          </Link>
           <button className="work-search" onClick={() => dialog.current?.showModal()}>
             <Search size={16} />
             <span>Search workspace</span>
