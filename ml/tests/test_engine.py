@@ -59,7 +59,8 @@ def test_batch_single_reproducibility_and_structured_invalid(records, bundle):
     missing = {"contract": "Unseen contract", "tenure_months": 99}
     bad = {"internet_service": "No", "tech_support": "Yes"}
     batch = service.predict_batch([records[0], missing, bad, {"tenure_months": -1}, {"observed_churn": True}])
-    assert one["churn_probability"] == batch[0]["churn_probability"]
+    # Single-row and batched linear algebra can round differently across BLAS builds.
+    assert one["churn_probability"] == pytest.approx(batch[0]["churn_probability"], rel=0, abs=1e-12)
     assert 0 < batch[1]["churn_probability"] < 1
     assert any("unknown category" in warning for warning in batch[1]["warnings"])
     assert any("outside the training range" in warning for warning in batch[1]["warnings"])
