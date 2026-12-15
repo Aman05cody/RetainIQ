@@ -25,6 +25,7 @@ async function boundedJson(request: NextRequest): Promise<unknown> {
   const decoder = new TextDecoder("utf-8", { fatal: true });
   let input = "";
   let size = 0;
+
   try {
     while (true) {
       const next = await reader.read();
@@ -47,6 +48,7 @@ export async function POST(
 ) {
   const { scope } = await params;
   if (scope !== "dashboard" && scope !== "workspace") return failure("Workspace unavailable.", 404);
+
   const origin = request.headers.get("origin");
   const site = request.headers.get("sec-fetch-site");
   const host = request.headers.get("host");
@@ -61,6 +63,7 @@ export async function POST(
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
     return failure("Send a JSON question.", 415);
   }
+
   const body = await boundedJson(request);
   if (
     !body ||
@@ -75,7 +78,8 @@ export async function POST(
   ) {
     return failure("Enter a question of 1 to 600 characters.", 400);
   }
-  // This resolves current membership before considering a question or making a provider call.
+
+  // Resolve current membership before selecting an analytics tool or calling Groq.
   const context = await workspace(scope);
   const intent = intentFor(body.question, context.demo, {
     customer: "customer" in body ? (body.customer as string) : undefined,
@@ -87,35 +91,32 @@ export async function POST(
       422,
     );
   }
+
   const key = process.env.GROQ_API_KEY?.trim();
   if (!key)
     return failure("Live Copilot is unavailable because the server has no Groq credentials.", 503);
   if (!allowCopilotRequest(context.actor))
     return failure("Copilot rate limit reached. Try again in a minute.", 429);
+
   try {
     const answer = await readEvidence(context, intent);
-    return Response.json(
-      await prioritizeEvidence(
-        answer,
-        {
-          key,
-          model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
-        },
-        request.signal,
-      ),
-      { headers: { "Cache-Control": "no-store" } },
-    );
+    const result = await prioritizeEvidence(
+      answer,
+      {
+        key,
+        model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+      },
+      request.signal,
+    ).catch((error: unknown) => {
+      // Groq can reorder evidence. The authorized answer is already available.
+      if (error instanceof ProviderError) return answer;
+      throw error;
+    });
+
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof PlatformApiError && error.status === 404) {
       return failure("Evidence is unavailable in this workspace for the requested record.", 404);
-    }
-    if (error instanceof ProviderError) {
-      return failure(
-        error.reason === "invalid"
-          ? "The provider returned an invalid evidence selection. Please retry."
-          : "The analytics provider could not complete this request. Please retry.",
-        502,
-      );
     }
     return failure("The authorized analytics source is temporarily unavailable.", 503);
   }
