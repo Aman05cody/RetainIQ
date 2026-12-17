@@ -125,34 +125,52 @@ export default async function WorkspaceLogin({
               Password
               <input type="password" name="password" autoComplete="current-password" required />
             </label>
-            <button className="work-button primary" type="submit">
+            <button className="work-button primary w-full justify-center" type="submit">
               Sign in
             </button>
           </form>
         )}
-        <div className="work-form">
-          {mode && (
-            <Link className="work-button" href="/workspace-login">
-              Back to sign in
-            </Link>
-          )}
-          {!mode && configured && (
-            <>
-              <Link className="work-button" href="/workspace-login?mode=register">
-                Create account
+        {(mode || configured) && (
+          <nav
+            aria-label="Account options"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm"
+          >
+            {mode ? (
+              <Link
+                className="py-2 text-[var(--work-accent)] hover:underline"
+                href="/workspace-login"
+              >
+                Back to sign in
               </Link>
-              <Link className="work-button" href="/workspace-login?mode=recover">
-                Forgot password
-              </Link>
-            </>
-          )}
-          <Link className="work-button" href="/dashboard">
+            ) : (
+              <>
+                <Link
+                  className="py-2 text-[var(--work-accent)] hover:underline"
+                  href="/workspace-login?mode=register"
+                >
+                  Create account
+                </Link>
+                <Link
+                  className="py-2 text-[var(--work-muted)] hover:underline"
+                  href="/workspace-login?mode=recover"
+                >
+                  Forgot password?
+                </Link>
+              </>
+            )}
+          </nav>
+        )}
+        <nav
+          aria-label="Public pages"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--work-border)] pt-2 text-sm"
+        >
+          <Link className="py-2 text-[var(--work-accent)] hover:underline" href="/dashboard">
             Explore benchmark dashboard
           </Link>
-          <Link className="work-button" href="/">
+          <Link className="py-2 text-[var(--work-muted)] hover:underline" href="/">
             Back to homepage
           </Link>
-        </div>
+        </nav>
       </section>
     </main>
   );
