@@ -281,13 +281,7 @@
   letter-spacing: 0.135em;
 }
 .eyebrow-mark {
-  width: 13px;
-  height: 9px;
-  display: inline-block;
-  flex: 0 0 auto;
-  border-left: 1px solid var(--violet);
-  border-right: 1px solid var(--violet);
-  transform: skewX(-24deg);
+  display: none;
 }
 .hero h1 {
   margin: 23px 0 21px;
