@@ -969,12 +969,19 @@
   margin: 1.5rem 0;
   border: 1px solid var(--work-border);
   border-radius: 12px;
-  overflow: hidden;
+  overflow: clip;
 }
-.copilot-history {
+.copilot-sidebar {
+  position: sticky;
+  top: 62px;
+  align-self: start;
+  max-height: calc(100dvh - 62px);
+  overflow-y: auto;
   background: var(--work-panel);
   border-right: 1px solid var(--work-border);
   min-width: 0;
+}
+.copilot-history {
   padding: 16px;
 }
 .copilot-history h2 {
@@ -1047,31 +1054,36 @@
   color: var(--work-muted);
   font-size: 13px;
 }
-.copilot-suggestions,
 .copilot-turns {
   padding: clamp(16px, 5vw, 50px) clamp(14px, 4vw, 42px);
 }
-.copilot-suggestions h3 {
-  font-size: 20px;
-  margin-bottom: 14px;
+.copilot-suggestions {
+  border-top: 1px solid var(--work-border);
+  padding: 14px 16px 16px;
+}
+.copilot-suggestions h2 {
+  margin: 0 0 8px;
+  color: var(--work-muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 .copilot-suggestions > div {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 6px;
 }
 .copilot-suggestions button {
-  padding: 10px 12px;
-  min-height: 54px;
-  border: 1px solid var(--work-border);
-  border-radius: 7px;
-  font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--work-border);
+  border-radius: 6px;
+  background: var(--work-bg);
   text-align: left;
-  gap: 10px;
-  background: var(--work-panel);
+  font-size: 12px;
+  line-height: 1.4;
 }
 .copilot-suggestions button:hover {
   border-color: var(--work-accent);
@@ -1180,6 +1192,13 @@
   .copilot-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+  .copilot-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--work-border);
+  }
   .copilot-history {
     display: flex;
     align-items: center;
@@ -1199,10 +1218,11 @@
   .copilot-history .copilot-delete {
     margin: 0;
   }
-}
-@media (max-width: 520px) {
   .copilot-suggestions > div {
-    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: min(190px, 72%);
+    overflow-x: auto;
+    padding: 2px;
   }
 }
 

@@ -353,38 +353,62 @@ export function Copilot({
         description="Ask a question and trace the answer back to your workspace data."
       />
       <div className="copilot-layout">
-        <aside className="copilot-history" aria-label="Conversations">
-          <button
-            type="button"
-            className="work-button copilot-new"
-            onClick={addThread}
-            disabled={!!busy}
-          >
-            <Plus size={16} /> New conversation
-          </button>
-          <h2>Recent conversations</h2>
-          {threads.map((thread) => (
+        <aside className="copilot-sidebar" aria-label="Copilot navigation">
+          <div className="copilot-history">
             <button
               type="button"
-              key={thread.id}
-              onClick={() => {
-                setActive(thread.id);
-                setQuestion("");
-              }}
-              aria-current={thread.id === current.id ? "true" : undefined}
+              className="work-button copilot-new"
+              onClick={addThread}
               disabled={!!busy}
             >
-              <MessageSquare size={14} /> <span>{thread.title}</span>
+              <Plus size={16} /> New conversation
             </button>
-          ))}
-          <button
-            type="button"
-            className="copilot-delete"
-            onClick={dropThread}
-            disabled={!!busy || !current.turns.length}
-          >
-            <Trash2 size={14} /> Delete conversation
-          </button>
+            <h2>Recent conversations</h2>
+            {threads.map((thread) => (
+              <button
+                type="button"
+                key={thread.id}
+                onClick={() => {
+                  setActive(thread.id);
+                  setQuestion("");
+                }}
+                aria-current={thread.id === current.id ? "true" : undefined}
+                disabled={!!busy}
+              >
+                <MessageSquare size={14} /> <span>{thread.title}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              className="copilot-delete"
+              onClick={dropThread}
+              disabled={!!busy || !current.turns.length}
+            >
+              <Trash2 size={14} /> Delete conversation
+            </button>
+          </div>
+          <div className="copilot-suggestions">
+            <h2>Suggested questions</h2>
+            <div>
+              {suggestions.map((text) => (
+                <button
+                  key={text}
+                  type="button"
+                  disabled={!!busy}
+                  onClick={() => {
+                    if (available) void ask(text);
+                    else {
+                      setQuestion(text);
+                      input.current?.focus();
+                    }
+                  }}
+                >
+                  {text}
+                  <ArrowUpRight size={15} />
+                </button>
+              ))}
+            </div>
+          </div>
         </aside>
         <section className="copilot-main" aria-label="Analytics conversation">
           <div className="copilot-top">
@@ -428,28 +452,6 @@ export function Copilot({
               ))}
             </ol>
           )}
-          <div className="copilot-suggestions">
-            <h3>Suggested questions</h3>
-            <div>
-              {suggestions.map((text) => (
-                <button
-                  key={text}
-                  type="button"
-                  disabled={!!busy}
-                  onClick={() => {
-                    if (available) void ask(text);
-                    else {
-                      setQuestion(text);
-                      input.current?.focus();
-                    }
-                  }}
-                >
-                  {text}
-                  <ArrowUpRight size={15} />
-                </button>
-              ))}
-            </div>
-          </div>
           <form className="copilot-input" onSubmit={submit}>
             <label htmlFor="copilot-question">Ask an analytics question</label>
             <div>
