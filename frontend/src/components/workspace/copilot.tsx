@@ -404,30 +404,7 @@ export function Copilot({
               Live Copilot is unavailable until Groq credentials are configured on the server.
             </p>
           )}
-          {!current.turns.length ? (
-            <div className="copilot-suggestions">
-              <h3>Explore your data</h3>
-              <div>
-                {suggestions.map((text) => (
-                  <button
-                    key={text}
-                    type="button"
-                    disabled={!!busy}
-                    onClick={() => {
-                      if (available) void ask(text);
-                      else {
-                        setQuestion(text);
-                        input.current?.focus();
-                      }
-                    }}
-                  >
-                    {text}
-                    <ArrowUpRight size={15} />
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
+          {!!current.turns.length && (
             <ol className="copilot-turns" aria-label="Conversation messages">
               {current.turns.map((turn) => (
                 <li key={turn.id}>
@@ -451,6 +428,28 @@ export function Copilot({
               ))}
             </ol>
           )}
+          <div className="copilot-suggestions">
+            <h3>Suggested questions</h3>
+            <div>
+              {suggestions.map((text) => (
+                <button
+                  key={text}
+                  type="button"
+                  disabled={!!busy}
+                  onClick={() => {
+                    if (available) void ask(text);
+                    else {
+                      setQuestion(text);
+                      input.current?.focus();
+                    }
+                  }}
+                >
+                  {text}
+                  <ArrowUpRight size={15} />
+                </button>
+              ))}
+            </div>
+          </div>
           <form className="copilot-input" onSubmit={submit}>
             <label htmlFor="copilot-question">Ask an analytics question</label>
             <div>
