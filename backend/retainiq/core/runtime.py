@@ -1,6 +1,7 @@
 """Application-scoped connection pool, pinned models and bounded instrumentation."""
 
 import json
+import logging
 from collections import Counter, OrderedDict
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
@@ -112,6 +113,26 @@ class Runtime:
                     )
                 except Exception:
                     self.stats.event("database_startup_failure")
+        if (self.pool and self.settings.demo_org_id and self.settings.demo_actor_id
+                and not self.settings.demo_run_id):
+            from retainiq.repositories.store import set_subject
+            from psycopg import Error
+            from psycopg_pool import PoolTimeout
+
+            logger = logging.getLogger("retainiq")
+            try:
+                with self.pool.connection() as connection:
+                    connection.execute("set transaction read only")
+                    set_subject(connection, self.settings.demo_actor_id)
+                    row = connection.execute("""
+                        select count(*) as snapshots
+                        from retainiq.customer_feature_snapshots s
+                        join retainiq.organizations o on o.id=s.organization_id
+                        where o.kind='demo' and o.id=%s
+                    """, (self.settings.demo_org_id,)).fetchone()
+                logger.info("demo_snapshot_read", extra={"fields": row})
+            except (Error, PoolTimeout):
+                logger.warning("demo_snapshot_read_unavailable")
         if self.settings.model_version:
             try:
                 from ml.registry import load_bundle
