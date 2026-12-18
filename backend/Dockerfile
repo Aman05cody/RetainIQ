@@ -10,5 +10,6 @@ COPY --chown=10001:10001 backend/retainiq ./backend/retainiq
 COPY --chown=10001:10001 analytics ./analytics
 COPY --chown=10001:10001 ml ./ml
 USER 10001:10001
+ENTRYPOINT ["/bin/sh", "/app/backend/retainiq/start-container.sh"]
 EXPOSE 8002
 CMD ["/app/backend/.venv/bin/python", "-m", "uvicorn", "retainiq.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8002", "--no-access-log"]
