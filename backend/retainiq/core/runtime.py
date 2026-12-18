@@ -4,6 +4,7 @@ import json
 import logging
 from collections import Counter, OrderedDict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import BoundedSemaphore, Lock
 from time import perf_counter
 
@@ -55,6 +56,7 @@ def make_pool(secret, size):
 class Runtime:
     def __init__(self, settings):
         self.settings = settings
+        self.archive_directory = None
         self.pool = self.worker_pool = self.models = self.segments = None
         self.stats = Counters()
         self.tenant_inference = OrderedDict()
@@ -113,6 +115,15 @@ class Runtime:
                     )
                 except Exception:
                     self.stats.event("database_startup_failure")
+        if self.settings.artifact_archive_sha256:
+            from retainiq.core.frozen_artifacts import restore
+
+            self.artifact_root.mkdir(parents=True, exist_ok=True)
+            self.archive_directory = TemporaryDirectory(dir=self.artifact_root)
+            self.artifact_root = restore(
+                self.pool, Path(self.archive_directory.name), self.settings.artifact_archive_sha256,
+                self.settings.model_version, self.settings.segmentation_version,
+            )
         if (self.pool and self.settings.demo_org_id and self.settings.demo_actor_id
                 and not self.settings.demo_run_id):
             from retainiq.repositories.store import set_subject
@@ -162,6 +173,8 @@ class Runtime:
                 self.stats.event("segmentation_load_failure")
 
     def close(self):
+        if self.archive_directory:
+            self.archive_directory.cleanup()
         for pool in (self.pool, self.worker_pool):
             if pool:
                 pool.close()

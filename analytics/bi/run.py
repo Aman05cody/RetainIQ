@@ -126,7 +126,7 @@ def exports(folder, frame, report):
 
 
 def build(model_version, secret, output, registry, budget, scenario, *, dsn=None, import_id=None,
-          risk_limit=None, value_limit=None, value_quantiles=(.25,.60,.85), eligibility=Filters()):
+          segmentation_version=None, risk_limit=None, value_limit=None, value_quantiles=(.25,.60,.85), eligibility=Filters()):
     if not secret or len(secret) < 32:
         raise ValueError("Configure RETAINIQ_BI_REFERENCE_KEY with at least 32 characters.")
     if bool(dsn) != bool(import_id):
@@ -136,12 +136,22 @@ def build(model_version, secret, output, registry, budget, scenario, *, dsn=None
     parts,lineage=partitions()
     data,_,quality=load_verified()
     train=parts["train"].loc[:,INPUTS]
-    bundle,analysis,reference=fit_clusters(train,budget)
-    seg_sources={file:sha256(Path(__file__).with_name(file)) for file in ("segmentation.py",)}
-    version=digest({"lineage":lineage,"budget":asdict(budget),"code":seg_sources,"seed":SEED,
-                    "lock":sha256(ROOT/"backend/uv.lock")})[:16]
-    artifact=publish_segmentation(bundle,version,analysis,registry)
-    verified=load_bundle(registry,version)
+    reference = None
+    if segmentation_version:
+        version = segmentation_version
+        verified = load_bundle(registry, version)
+        artifact = registry / version
+        analysis = json.loads((artifact / "segmentation.json").read_text(encoding="utf-8"))
+        if analysis.pop("version") != version:
+            raise ValueError("Segmentation metadata version mismatch.")
+    else:
+        bundle,analysis,reference=fit_clusters(train,budget)
+        seg_sources={file:sha256(Path(__file__).with_name(file)) for file in ("segmentation.py",)}
+        version=digest({"lineage":lineage,"budget":asdict(budget),"code":seg_sources,"seed":SEED,
+                        "lock":sha256(ROOT/"backend/uv.lock")})[:16]
+        artifact=publish_segmentation(bundle,version,analysis,registry)
+        verified=load_bundle(registry,version)
+
 
     scope=str(import_id or lineage["source_sha256"])
     frame=data.copy()
@@ -249,7 +259,8 @@ def build(model_version, secret, output, registry, budget, scenario, *, dsn=None
     write_json(output/"powerbi"/"manifest.json",{"source_sha256":quality["sha256"],"model_version":model_version,
               "segmentation_version":version,"classification":"pseudonymous_demo","hashes":export_hashes,"sql":sql})
     from analytics.bi.visuals import write_figures
-    write_figures(output/"figures",report,frame,map_sample,verified,reference)
+    if reference is not None:
+        write_figures(output/"figures",report,frame,map_sample,verified,reference)
     report["performance"]["figure_bytes"]=sum(f.stat().st_size for f in (output/"figures").glob("*"))
     report["performance"]["workflow_seconds"]=perf_counter()-started
     write_json(output/"report.json",report)
@@ -261,6 +272,7 @@ def build(model_version, secret, output, registry, budget, scenario, *, dsn=None
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-version",required=True)
+    parser.add_argument("--segmentation-version", help="Use this frozen segmenter without fitting or producing training figures.")
     parser.add_argument("--output",type=Path,default=DATA_DIR/"reports"/"bi")
     parser.add_argument("--registry",type=Path,default=SEGMENT_REGISTRY)
     parser.add_argument("--import-id",default=os.environ.get("RETAINIQ_ANALYSIS_IMPORT_ID"))
@@ -288,7 +300,7 @@ def main():
                  ClusterBudget(args.max_clusters,args.comparison_rows,args.repeats),
                  Scenario(args.budget,args.capacity,args.cost,args.effectiveness,args.months,args.margin,
                           args.monthly_discount,args.monthly_survival,args.min_propensity,not args.include_observed_churn),
-                 dsn=dsn.get_secret_value() if dsn else None,import_id=args.import_id,risk_limit=args.risk_threshold,
+                 segmentation_version=args.segmentation_version, dsn=dsn.get_secret_value() if dsn else None,import_id=args.import_id,risk_limit=args.risk_threshold,
                  value_limit=args.value_threshold,value_quantiles=args.value_quantiles,
                  eligibility=Filters(segment=tuple(args.eligible_segment),contract=tuple(args.eligible_contract)))
     print(json.dumps({"output":str(args.output),"segmentation_version":report["segmentation_version"],

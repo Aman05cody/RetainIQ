@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     worker_database_url: SecretStr | None = None
     model_version: str | None = Field(default=None, pattern=r"^[0-9a-f]{16}$")
     segmentation_version: str | None = Field(default=None, pattern=r"^[0-9a-f]{16}$")
+    artifact_archive_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     artifact_root: Path | None = None
     jwt_audience: str = "authenticated"
     demo_org_id: UUID | None = None
