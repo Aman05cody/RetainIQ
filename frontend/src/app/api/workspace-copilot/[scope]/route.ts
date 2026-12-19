@@ -93,25 +93,24 @@ export async function POST(
   }
 
   const key = process.env.GROQ_API_KEY?.trim();
-  if (!key)
+  if (!key && !context.demo)
     return failure("Live Copilot is unavailable because the server has no Groq credentials.", 503);
   if (!allowCopilotRequest(context.actor))
     return failure("Copilot rate limit reached. Try again in a minute.", 429);
 
   try {
     const answer = await readEvidence(context, intent);
-    const result = await prioritizeEvidence(
-      answer,
-      {
-        key,
-        model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
-      },
-      request.signal,
-    ).catch((error: unknown) => {
-      // Groq can reorder evidence. The authorized answer is already available.
-      if (error instanceof ProviderError) return answer;
-      throw error;
-    });
+    const result = key
+      ? await prioritizeEvidence(
+          answer,
+          { key, model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile" },
+          request.signal,
+        ).catch((error: unknown) => {
+          // Groq can reorder evidence. The authorized answer is already available.
+          if (error instanceof ProviderError) return answer;
+          throw error;
+        })
+      : answer;
 
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {

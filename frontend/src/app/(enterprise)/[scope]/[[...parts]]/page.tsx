@@ -68,7 +68,7 @@ export default async function WorkspacePage({
           demo={context.demo}
           history={context.history}
           actor={context.actor}
-          available={Boolean(process.env.GROQ_API_KEY?.trim())}
+          available={context.demo || Boolean(process.env.GROQ_API_KEY?.trim())}
           customer={customerRef(first(query, "customer"), context.demo)}
           segment={segment && /^S\d{2}$/i.test(segment) ? segment.toUpperCase() : undefined}
         />
