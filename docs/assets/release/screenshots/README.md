@@ -11,7 +11,7 @@ Captured from the running public benchmark on Vercel. Benchmark customer referen
 | Risk prediction | [Single prediction](prediction.webp) |
 | SHAP | [Expanded local attribution](shap.webp) |
 | Segments | [2 benchmark segments](segments.webp) |
-| PCA | [Accessible projection and data table](pca-map.webp) |
+| PCA | [Interactive 3D map](pca-3d.webp) · [Accessible projection and data table](pca-map.webp) |
 | Revenue | [Financial exposure by segment](revenue.webp) |
 | Retention | [Scenario output](retention.webp) |
 | Copilot | [Evidence-based contract comparison](copilot.webp) |
