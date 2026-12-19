@@ -93,7 +93,7 @@ test("reduced motion keeps a readable map alternative", async ({ page }) => {
   await expect(page.getByRole("columnheader", { name: "PC3" })).toBeVisible();
 });
 
-test("Copilot guards workspace access and reports missing provider credentials", async ({
+test("Copilot guards workspace access and enables the public fallback without Groq", async ({
   page,
   request,
 }) => {
@@ -118,23 +118,11 @@ test("Copilot guards workspace access and reports missing provider credentials",
   expect(privateRequest.status()).toBe(307);
   expect(privateRequest.headers().location).toContain("/workspace-login");
   if (process.env.PLAYWRIGHT_NO_GROQ === "1") {
-    await expect(page.getByText(/Live Copilot is unavailable/)).toBeVisible();
+    await expect(page.getByText(/Live Copilot is unavailable/)).toHaveCount(0);
     await page
-      .getByRole("button", { name: "Compare month-to-month and annual contracts." })
-      .click();
-    await expect(page.getByRole("textbox", { name: "Ask an analytics question" })).toHaveValue(
-      "Compare month-to-month and annual contracts.",
-    );
-    await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeDisabled();
-    const unavailable = await request.post("/api/workspace-copilot/dashboard", {
-      headers: { Origin: origin },
-      data: { question: "What is the risk distribution?" },
-    });
-    expect(unavailable.status()).toBe(503);
-    expect(await unavailable.json()).toHaveProperty(
-      "error",
-      expect.stringContaining("Groq credentials"),
-    );
+      .getByRole("textbox", { name: "Ask an analytics question" })
+      .fill("What is the risk distribution?");
+    await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeEnabled();
   }
 });
 
