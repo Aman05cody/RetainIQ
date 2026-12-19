@@ -201,9 +201,12 @@ export async function Revenue({
   filters: CustomerFilters;
 }) {
   const { api, base } = context;
-  const [data, top, concentration, matrix] = await Promise.all([
+  // The hosted benchmark API has a two-connection pool.
+  const [data, top] = await Promise.all([
     api.revenue("exposure-by-segment", filters),
     api.revenue("top-exposure-customers", { ...filters, limit: 12 }),
+  ]);
+  const [concentration, matrix] = await Promise.all([
     api.revenue("concentration", filters),
     api.analytics("risk-value-matrix", filters),
   ]);
