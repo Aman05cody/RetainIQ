@@ -1,4 +1,4 @@
-# Deployment preparation
+# Deployment and recovery
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ Local observation on 2026-12-14 measured 420,416 KiB API RSS and 167,216 KiB Nex
 | Render free web service | The pricing page lists 512 MB RAM. The free service spins down after 15 idle minutes, and free web services cannot attach persistent disks. [Pricing](https://render.com/pricing) · [Free service limits](https://render.com/docs/free) | This is a candidate for a constrained public demo with externally stored database and trusted immutable artifacts. Cold starts, worker suspensions, memory headroom and secret configuration need an actual trial. An always-available private worker requires compatible hosting. |
 | Supabase Free | Published limits include a 500 MB database and 50,000 monthly active users. Inactive free projects are subject to pausing. [Pricing](https://supabase.com/pricing) | Suitable to evaluate for a small benchmark demo. Private retention data, report bytes, backup plans and acceptable availability need capacity and operating review. |
 
-Plan availability and terms can change. No service was provisioned, so hosted cold start, peak memory, worker continuity and provider request duration remain unmeasured.
+Plan availability and terms can change. The public release runs Next.js on Vercel Hobby and FastAPI on Render Free, with PostgreSQL and private artifact storage on Supabase. A measured idle wake-up took 66.4 seconds and the highest memory sample during release verification was about 229 MiB of 512 MiB. The public frontend request deadline is 30 seconds. Private account flows and the asynchronous worker are outside the verified hosted release. See the production links and environment variable table in the [README](../README.md).
 
 ## Recovery and operation
 

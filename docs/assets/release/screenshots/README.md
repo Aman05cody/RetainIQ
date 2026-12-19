@@ -1,13 +1,18 @@
-# Production screenshots
+# RetainIQ production screenshot gallery
 
-The release brief will specify the public origin and capture approval. Use the live public benchmark only. Use neutral viewport dimensions and capture after the measured data and relevant visual have loaded. Keep desktop and mobile versions separate. Record the capture time, route, viewport, and build revision in the release notes.
+Captured from the running public benchmark on Vercel. Benchmark customer references are pseudonymous.
 
-| Suggested filename | Route and display |
+| Screen | Production capture |
 | --- | --- |
-| `homepage-desktop.webp` | `/`, with the RetainIQ headline and interactive hero or documented static option |
-| `homepage-mobile.webp` | `/`, with the responsive header and hero visible |
-| `dashboard-overview.webp` | `/dashboard`, with verified benchmark metrics |
-| `intelligence-map.webp` | `/dashboard/map`, with fitted customer positions and explanatory labels |
-| `monitoring.webp` | `/dashboard/models`, with reference provenance and measured coverage |
-
-Keep credential entry, customer identifiers from private tenants, personal browser details and billing account information out of all captures. Existing preview captures in earlier phase folders document local work.
+| Landing page | [Desktop hero](home.webp) |
+| Public demo | [Demo entry](demo.webp) |
+| Executive dashboard | [7,043 customers and 1,869 observed churns](dashboard.webp) |
+| Customer intelligence | [Customer 360](customer-360.webp) |
+| Risk prediction | [Single prediction](prediction.webp) |
+| SHAP | [Expanded local attribution](shap.webp) |
+| Segments | [2 benchmark segments](segments.webp) |
+| PCA | [Accessible projection and data table](pca-map.webp) |
+| Revenue | [Financial exposure by segment](revenue.webp) |
+| Retention | [Scenario output](retention.webp) |
+| Copilot | [Evidence-based contract comparison](copilot.webp) |
+| Responsive views | [Mobile](mobile.webp) · [Tablet](tablet.webp) |

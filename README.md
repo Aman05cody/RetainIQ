@@ -1,56 +1,80 @@
 # RetainIQ
 
-**AI Customer Intelligence & Retention Platform**  
-*Customer Intelligence, Reimagined.*
+**AI Customer Intelligence & Retention Platform**
 
-RetainIQ provides a Next.js marketing site, a public benchmark preview, and a versioned FastAPI platform for tenant-scoped customer, prediction, analytics and reporting workflows. The demo uses the IBM Telco benchmark and the trained artifacts from Phases 4 and 5.
+RetainIQ helps subscription teams review churn risk, understand model predictions, and explore how contact budgets could be allocated. Its public demo uses the labeled IBM Telco Customer Churn benchmark.
 
-| Local service | URL |
-| --- | --- |
-| Public website | http://localhost:3000 |
-| Benchmark demo | http://localhost:3000/demo |
-| Development diagnostics | http://localhost:3000/diagnostics |
-| API health | http://127.0.0.1:8002/api/v1/health |
-| API version | http://127.0.0.1:8002/api/v1/version |
-| Swagger UI | http://127.0.0.1:8002/docs |
-| OpenAPI document | http://127.0.0.1:8002/openapi.json |
+**[Explore the live demo](https://retain-iq-three.vercel.app/demo)** · **[Open the dashboard](https://retain-iq-three.vercel.app/dashboard)** · [API readiness](https://retainiq-api-5o8t.onrender.com/api/v1/health/ready)
 
-- [Set up and run on Windows](docs/SETUP_GUIDE.md)
-- [Repository and file structure](docs/PROJECT_STRUCTURE.md)
-- [Technology stack and dependency policy](docs/TECH_STACK.md)
-- [Phase 1 learning guide](docs/learning/PHASE_01_FOUNDATION.md)
-- [Phase 2 dataset, ETL, and SQL](docs/ETL_PIPELINE.md) · [Measured quality report](docs/DATA_QUALITY_REPORT.md) · [Phase 2 learning guide](docs/learning/PHASE_02_DATA_ENGINEERING.md)
-- [Product specification](PROJECT_SPEC.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Development log](DEVELOPMENT_LOG.md)
+![RetainIQ production dashboard showing 7,043 benchmark customers](docs/assets/release/screenshots/dashboard.webp)
 
-The [Phase 8 application guide](docs/learning/PHASE_08_ENTERPRISE_APPLICATION.md) covers the benchmark dashboard at `/dashboard`, private sign-in at `/workspace-login`, installation, and Copilot evaluation.
+[Production screenshot gallery](docs/assets/release/screenshots/README.md)
 
-## Platform and verified scope
+## What the benchmark shows
 
-RetainIQ organizes tenant-scoped imports, calibrated churn estimates, SHAP explanations and retention scenario analysis in the same workspace. The benchmark route is read-only. Private settings include owner-managed roles and invitations, retention assumptions, a preferred dataset quality report, and Copilot privacy controls. Billing is a separately configured Stripe test workflow. The BI kit uses governed snapshots and versioned exports.
+- **7,043 customers**, with **1,869 observed churns (26.54%)**.
+- Churn propensity estimates, SHAP attributions, and fitted K-Means segments with a 3D PCA map.
+- Exposure measured as listing charges weighted by estimated propensity. The source does not establish currency or a forward prediction horizon.
+- Retention scenarios based on explicit cost, capacity and effectiveness assumptions. The resulting amounts are hypothetical.
+- A read-only Copilot that retrieves workspace-scoped analytics. A configured Groq provider can reorder evidence. The public demo can answer supported questions using the evidence directly.
+
+## Architecture
 
 ```mermaid
-flowchart LR
-  B[Browser] --> N[Next.js workspace and public site]
-  N --> A[FastAPI with scoped requests]
-  A --> P[PostgreSQL and row-level policies]
-  A --> M[CPU inference and frozen artifacts]
-  P --> W[Background import and report worker]
-  N --> S[Supabase Auth]
-  N --> G[Groq evidence ordering]
-  P --> I[Governed Power BI exports]
+flowchart TD
+  B[Browser] --> N[Vercel Hobby / Next.js]
+  N -->|Server-side HTTPS| A[Render Free / FastAPI]
+  A -->|Verified TLS and row-level policies| P[Supabase PostgreSQL]
+  P --> M[Private frozen artifact archive]
+  P --> R[Versioned benchmark BI run]
+  N -. optional .-> G[Groq evidence ordering]
 ```
 
-The benchmark holdout for model `4fd18808f1e672d0` measured **ROC AUC 0.8522**, **average precision 0.6619**, and **Brier score 0.1339**. The dataset describes 7,043 snapshot records and carries no verified prediction horizon or currency. Observed outcomes, model propensities, exposure proxies and hypothetical retained value are labeled separately. The application does not infer treatment effects or claim measured commercial improvements.
+The frontend uses Next.js App Router, React, TypeScript, Tailwind CSS, Recharts, Three.js, React Three Fiber, GSAP and Motion. The backend uses Python 3.11, FastAPI, Pydantic, psycopg, pandas and NumPy. scikit-learn, XGBoost and LightGBM are used for candidate evaluation, with SHAP for explanations and MLflow for experiment tracking. PostgreSQL, Supabase Auth, SQL views, and Power BI support workspace and analytics workflows. Docker and GitHub Actions support reproducible builds and checks.
 
-- [Windows startup, deployment and recovery](docs/DEPLOYMENT.md)
-- [SaaS setup, hosted Auth and Stripe test requirements](docs/learning/PHASE_09_SAAS_OPERATIONS.md)
-- [Power BI model, DAX and report setup](powerbi/README.md)
-- [Model lifecycle, drift and retraining](docs/learning/PHASE_09_MLOPS.md)
-- [Phase 9 checkpoint and verification record](docs/PHASE_09_PROGRESS.md)
-- [Final acceptance and verification](docs/FINAL_ACCEPTANCE_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
-- [Release checklist](docs/RELEASE_CHECKLIST.md)
-- [RetainIQ project handbook](docs/learning/RETAINIQ_HANDBOOK.md) · [34 lectures](docs/learning/course/README.md) · [12-week learning plan](docs/learning/TWELVE_WEEK_PLAN.md)
-- [Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md) · [License notes](LICENSES.md)
+## Data and machine learning
+
+The ETL validates the schema and hashes, normalizes IBM categories, and records a scoped import and observed outcomes. The modeling pipeline uses disjoint training, validation and test cohorts. Candidate models are compared on ranking and calibration with learned preprocessing inside the training pipeline. The deployed churn version is `cc7d3bcbc7b4324a`, paired with segmentation version `bd2c855bc80f1216`.
+
+| Held-out metric | Result |
+| --- | ---: |
+| ROC AUC | 0.8522 |
+| Average precision | 0.6619 |
+| Brier score | 0.1339 |
+| Precision | 0.5592 |
+| Recall | 0.7326 |
+| F1 | 0.6343 |
+
+The holdout has 1,409 rows. Hosted BI describes the full benchmark and reconciles 18 SQL rollups against Python for run `6da9f510-e350-467a-ac80-0fbd9da496ad`. K-Means uses the full transformed feature space. The map displays the first three fitted principal components. SHAP shows signed feature contributions to the model output relative to its baseline.
+
+## API, security and deployment
+
+FastAPI serves versioned `/api/v1` endpoints. Dedicated database roles, transaction-local identity, tenant-scoped joins and row-level security protect workspace data. Private model bundles are restored from Supabase on startup and verified against the archive hash and individual manifests.
+
+| Environment variable | Purpose |
+| --- | --- |
+| `BACKEND_API_URL` | Next.js server API origin |
+| `BACKEND_REQUEST_TIMEOUT_MS` | Server request deadline, up to 30,000 ms |
+| `SITE_ORIGIN` | Canonical frontend HTTPS origin |
+| `API_DATABASE_URL` | Backend-only TLS PostgreSQL connection |
+| `MODEL_VERSION`, `SEGMENTATION_VERSION`, `ARTIFACT_ARCHIVE_SHA256` | Frozen runtime artifact pins |
+| `DEMO_ORG_ID`, `DEMO_ACTOR_ID`, `DEMO_RUN_ID` | Scoped read-only benchmark selector |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Private account integration, when configured |
+| `GROQ_API_KEY` | Optional, server-side provider for public Copilot ordering |
+
+Vercel builds the `frontend` directory from `main` with Node.js 24, `npm ci` and `npm run build`. Render builds the backend Dockerfile from the repository root. Deployments use existing Supabase infrastructure. The hosted public demo has private Auth unconfigured and the worker disabled, so private workspace onboarding, imports, and generated report exports are outside the verified hosted scope. Billing is a separate test-mode workflow.
+
+Render Free can sleep after inactivity. A measured wake-up took approximately 66 seconds, longer than the frontend request deadline. The dashboard offers a retry when the backend is unavailable. A sustained-load SLO, verified private account and report workflows, and model monitoring with matured labels remain future work.
+
+## Run locally and verify
+
+Follow the [Windows setup guide](docs/SETUP_GUIDE.md) for PostgreSQL and PowerShell, and the [deployment guide](docs/DEPLOYMENT.md) for the API and frontend settings. Install backend dependencies with the locked `uv` workflow. Use `npm ci` in `frontend` and run `npm run dev` for development. [API reference](docs/API_REFERENCE.md) · [CI and release checks](docs/RELEASE_CHECKLIST.md) · [Security](SECURITY.md)
+
+## Further reading
+
+- [Project specification](PROJECT_SPEC.md) · [Architecture](ARCHITECTURE.md) · [Development log](DEVELOPMENT_LOG.md)
+- [Learning handbook and course](docs/learning/RETAINIQ_HANDBOOK.md) · [34 lectures](docs/learning/course/README.md)
+- [Power BI](powerbi/README.md) · [License notes](LICENSES.md)
 
 ## Phase 3 analysis
 
